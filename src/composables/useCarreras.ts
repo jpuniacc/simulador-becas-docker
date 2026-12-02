@@ -1,7 +1,7 @@
 import { ref, computed } from 'vue'
 import { supabase } from '@/lib/supabase/client'
 import type { Database } from '@/types/supabase'
-import { carreraTieneArancelAnioActual } from '@/utils/carreraArancelAnio'
+import { carreraEsVigente } from '@/utils/carreraArancelAnio'
 
 type CarreraRow = Database['public']['Tables']['carreras_uniacc']['Row']
 
@@ -12,9 +12,9 @@ export function useCarreras() {
   const loading = ref(false)
   const error = ref<string | null>(null)
 
-  // Solo carreras con arancel del año en curso o el siguiente (sysdate)
+  // Solo carreras activas (programa_activo distinto de false) con arancel del año en curso o el siguiente (sysdate)
   const carrerasVigentes = computed(() => {
-    return carreras.value.filter((carrera) => carreraTieneArancelAnioActual(carrera))
+    return carreras.value.filter((carrera) => carreraEsVigente(carrera))
   })
 
   // Función para inicializar carreras
